@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ปลาทะเลสด ปากน้ำ | แคตตาล็อกและสั่งจองอาหารทะเล</title>
+    <meta
+      name="description"
+      content="แคตตาล็อกปลาทะเลสด อาหารทะเล และของทะเลแห้งพร้อมส่ง ร้านปลาทะเลสด ปากน้ำ สั่งซื้อสะดวก คัดลอกออเดอร์ส่งเข้า LINE Official (@078vxpid) ได้ทันที"
+    />
+    <meta property="og:title" content="ปลาทะเลสด ปากน้ำ | แคตตาล็อกและสั่งซื้ออาหารทะเล" />
+    <meta
+      property="og:description"
+      content="แคตตาล็อกปลาทะเลสด อาหารทะเล และของทะเลแห้งพร้อมส่ง ร้านปลาทะเลสด ปากน้ำ สั่งซื้อสะดวก คัดลอกออเดอร์ส่งเข้า LINE Official (@078vxpid) ได้ทันที"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          if (window.self !== window.top) return;
+
+          var ua = navigator.userAgent || '';
+          var isLine = /\bLine\//i.test(ua);
+          var isAndroidInApp =
+            /Android/i.test(ua) &&
+            /FBAN|FBAV|FB_IAB|Instagram|Messenger|BytedanceWebview|musical_ly|Line\//i.test(
+              ua
+            );
+
+          if (!isLine && !isAndroidInApp) return;
+
+          var url = new URL(window.location.href);
+
+          if (isLine && !url.searchParams.has('openExternalBrowser')) {
+            url.searchParams.set('openExternalBrowser', '1');
+            window.location.replace(url.toString());
+            return;
+          }
+
+          if (
+            isAndroidInApp &&
+            !sessionStorage.getItem('paknam_chrome_redirected')
+          ) {
+            sessionStorage.setItem('paknam_chrome_redirected', '1');
+            var fallback = encodeURIComponent(window.location.href);
+            var intentUrl =
+              'intent://' +
+              url.host +
+              url.pathname +
+              url.search +
+              url.hash +
+              '#Intent;scheme=' +
+              url.protocol.replace(':', '') +
+              ';package=com.android.chrome;S.browser_fallback_url=' +
+              fallback +
+              ';end';
+            window.location.replace(intentUrl);
+          }
+        } catch (e) {
+          // Ignore errors in restricted environments
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Hidden static form for Netlify Forms detection & email notifications -->
+    <form name="paknam-order" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="orderNo" />
+      <input type="text" name="customerName" />
+      <input type="text" name="phone" />
+      <input type="text" name="deliveryMethod" />
+      <textarea name="address"></textarea>
+      <textarea name="note"></textarea>
+      <textarea name="itemsSummary"></textarea>
+      <input type="text" name="estimatedTotal" />
+      <textarea name="orderText"></textarea>
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
